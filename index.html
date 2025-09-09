@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="relative bg-cover bg-center text-white flex flex-col items-center min-h-screen p-6"
+    style="background-image: url('./image/poster1.jpg');">
+
+    <div class="absolute inset-0 bg-black bg-opacity-60 z-0"></div>
+
+    
+    <div class="relative z-10 flex flex-col items-center">
+        <h1 class="text-3xl font-bold mb-4">Movie Search</h1>
+
+        <div class="flex gap-2 mb-6">
+            <input id="mName" type="text" placeholder="Enter movie name..."
+                class="px-4 py-2 rounded text-black w-72">
+            <button onclick="getMovie()" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded">Search</button>
+        </div>
+
+        <div id="result" class="w-full flex justify-center"></div>
+    </div>
+
+    <script>
+        async function getMovie() {
+            let movieName = document.getElementById('mName').value
+            const apiKey = "2eb63357"
+
+            try {
+                let response = await fetch(`https://www.omdbapi.com/?t=${movieName}&apikey=${apiKey}`)
+                let data = await response.json()
+                displayData(data)
+            }
+            catch (error) {
+                console.log("Error " + error)
+            }
+        }
+
+        function displayData(res) {
+            if (res.Response === "False") {
+                document.getElementById('result').innerHTML = `
+                    <p class="text-red-500 text-lg">Movie not found</p>
+                `
+                return
+            }
+
+            document.getElementById('result').innerHTML = `
+                <div class="relative bg-white/10 backdrop-blur-lg border border-white/20 shadow-lg rounded-lg p-6 w-96">
+                    <img src="${res.Poster}" alt="${res.Title}" class="rounded mb-4 w-full h-80 object-cover">
+                    <h2 class="text-2xl font-bold mb-2">${res.Title}</h2>
+                    <p><span class="font-semibold">Year:</span> ${res.Year}</p>
+                    <p><span class="font-semibold">Genre:</span> ${res.Genre}</p>
+                    <p><span class="font-semibold">Director:</span> ${res.Director}</p>
+                    <p class="mt-2"><span class="font-semibold">IMDB Rating:</span> ⭐ ${res.imdbRating}</p>
+                </div>
+            `
+        }
+    </script>
+</body>
+
+</html>
