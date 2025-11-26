@@ -13,13 +13,12 @@
 
     <div class="absolute inset-0 bg-black bg-opacity-60 z-0"></div>
 
-    
+
     <div class="relative z-10 flex flex-col items-center">
         <h1 class="text-3xl font-bold mb-4">Movie Search</h1>
 
         <div class="flex gap-2 mb-6">
-            <input id="mName" type="text" placeholder="Enter movie name..."
-                class="px-4 py-2 rounded text-black w-72">
+            <input id="mName" type="text" placeholder="Enter movie name..." class="px-4 py-2 rounded text-black w-72">
             <button onclick="getMovie()" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded">Search</button>
         </div>
 
@@ -51,7 +50,8 @@
 
             document.getElementById('result').innerHTML = `
                 <div class="relative bg-white/10 backdrop-blur-lg border border-white/20 shadow-lg rounded-lg p-6 w-96">
-                    <img src="${res.Poster}" alt="${res.Title}" class="rounded mb-4 w-full h-80 object-cover">
+                    <img src="${res.Poster}" alt="${res.Title}"
+     class="rounded mb-4 w-full max-h-80 object-contain bg-black/40 p-2">
                     <h2 class="text-2xl font-bold mb-2">${res.Title}</h2>
                     <p><span class="font-semibold">Year:</span> ${res.Year}</p>
                     <p><span class="font-semibold">Genre:</span> ${res.Genre}</p>
